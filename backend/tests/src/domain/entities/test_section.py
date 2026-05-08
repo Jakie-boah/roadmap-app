@@ -10,6 +10,9 @@ def test_section_optional():
     )
     assert section
     assert section.id is None
+    assert section.icon
+    assert section.title
+    assert section.order_idx
 
 
 def test_section():
