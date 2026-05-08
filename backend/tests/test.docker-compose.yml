@@ -1,0 +1,17 @@
+services:
+  tests:
+    container_name: tests
+    build:
+      context: ../.
+
+    volumes:
+      - ../.:/app
+
+    env_file:
+      - .env.test
+
+    entrypoint:
+      sh -c "
+      uv run pytest tests/src/
+      "
+

@@ -1,0 +1,80 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "rust-just>=1.50.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.0.0",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.12",
+]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+addopts = "--cov=src --cov-report=html -v -s -vv --verbose --color=yes"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src"]
+
+include = ["src/**.py"]
+exclude = ["htmlcov", "src/infrastructure/postgres/migrations/**.py"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "ARG",
+    "ANN",
+    "D",
+    "PLR0913",
+    "EM101",
+    "PLW2901",
+    "RET505",
+    "SIM103",
+    "ISC003",
+    "PGH003",
+    "COM812",
+    "RUF001",
+    "TRY401",
+    "S307",
+    "S102",
+    "E203",
+    "S311",
+    "S104",
+    "TRY003",
+    "B904",
+    "TC001",
+]
+
+
+[tool.ruff.lint.isort]
+known-local-folder = ["src"]
+section-order = ["future", "standard-library", "first-party", "third-party", "local-folder"]
+lines-after-imports = 2
+lines-between-types = 0
+order-by-type = true
+combine-as-imports = true
+force-single-line = false
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
+
+[tool.black]
+line-length = 120
+target-version = ["py312"]
