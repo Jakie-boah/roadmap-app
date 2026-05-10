@@ -14,4 +14,22 @@ services:
       sh -c "
       uv run pytest tests/src/
       "
+    depends_on:
+      test-postgres:
+        condition: service_healthy
 
+  test-postgres:
+    image: postgres:16-alpine
+    container_name: test-postgres
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=roadmap_test
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "user", "-h", "test-postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3

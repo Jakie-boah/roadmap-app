@@ -29,3 +29,13 @@ class Section:
     @property
     def order_idx(self) -> OrderIdx:
         return self._order_idx
+
+    def __repr__(self) -> str:
+        return (
+            f"Section("
+            f"id={self._id.value if self._id else None}, "
+            f"title={self._title.value!r}, "
+            f"icon={self._icon.value!r}, "
+            f"order_idx={self._order_idx.value}"
+            f")"
+        )

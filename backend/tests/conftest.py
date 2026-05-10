@@ -35,4 +35,8 @@ def logger_setup():
 
 
 pytest_plugins = [
+    "tests.fixtures.config",
+    "tests.fixtures.domain_entities",
+    "tests.fixtures.postgres",
+    "tests.fixtures.ioc_container",
 ]
