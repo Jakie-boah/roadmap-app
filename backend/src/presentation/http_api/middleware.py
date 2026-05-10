@@ -1,11 +1,11 @@
 from dataclasses import asdict
 
 import structlog
+from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 
 from src.domain.errors import ValidationError
-from fastapi.responses import JSONResponse
 
 
 class ErrorHandlerMiddleware(BaseHTTPMiddleware):

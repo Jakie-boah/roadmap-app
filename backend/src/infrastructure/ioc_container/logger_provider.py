@@ -5,7 +5,6 @@ from dishka import Provider, Scope, provide
 
 
 class LoggerProvider(Provider):
-
     @provide(scope=Scope.APP)
     async def get_logger(self) -> structlog.BoundLogger:
         logger = structlog.get_logger()

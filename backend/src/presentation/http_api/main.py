@@ -1,20 +1,16 @@
-from dishka import make_async_container, AsyncContainer
-from fastapi import FastAPI
+from dishka import AsyncContainer, make_async_container
 from dishka.integrations.fastapi import setup_dishka
+from fastapi import FastAPI
+
 from src.infrastructure.config.config_loader import load_config_from_env
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.ioc_container import LoggerProvider, PostgresProvider, UseCaseProvider
-from src.presentation.http_api.router import router
 from src.presentation.http_api.middleware import ErrorHandlerMiddleware
+from src.presentation.http_api.router import router
 
 
 def create_container(config: Config) -> AsyncContainer:
-    return make_async_container(
-        LoggerProvider(),
-        PostgresProvider(),
-        UseCaseProvider(),
-        context={Config: config}
-    )
+    return make_async_container(LoggerProvider(), PostgresProvider(), UseCaseProvider(), context={Config: config})
 
 
 def create_app() -> FastAPI:

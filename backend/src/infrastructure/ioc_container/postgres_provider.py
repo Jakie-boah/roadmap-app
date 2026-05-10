@@ -35,8 +35,8 @@ class PostgresProvider(Provider):
 
     @provide(scope=Scope.REQUEST)
     async def get_session(
-            self,
-            session_poll: async_sessionmaker,
+        self,
+        session_poll: async_sessionmaker,
     ) -> AsyncIterable[AsyncSession]:
         session = session_poll()
         yield session

@@ -16,8 +16,8 @@ def map_section_to_domain(row: RowMapping) -> Section:
 
 def map_from_dto_to_section(payload: SectionDTO) -> Section:
     return Section(
-            id=Id(payload.id) if payload.id else None,
-            icon=Icon(payload.icon),
-            title=Title(payload.title),
-            order_idx=OrderIdx(payload.order_idx)
-            )
+        id=Id(payload.id) if payload.id else None,
+        icon=Icon(payload.icon),
+        title=Title(payload.title),
+        order_idx=OrderIdx(payload.order_idx),
+    )

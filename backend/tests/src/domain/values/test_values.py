@@ -1,32 +1,25 @@
-from src.domain.values import Title, Icon, OrderIdx, Id, Text, IsChecked
-import pytest
-from src.domain import errors
+import uuid
 from dataclasses import dataclass
+
+import pytest
+
+from src.domain import errors
+from src.domain.values import Icon, Id, IsChecked, OrderIdx, Text, Title
 
 
 @dataclass(slots=True)
 class Case:
     will_pass: bool
-    value: str | int | bool
+    value: str | int | bool | uuid.UUID
 
 
 @pytest.mark.parametrize(
     "case",
     (
-            Case(
-                will_pass=True,
-                value="some easy title"
-            ),
-            Case(
-                will_pass=False,
-                value=""
-            ),
-            Case(
-                will_pass=False,
-                value="test" * 100
-            ),
-
-    )
+        Case(will_pass=True, value="some easy title"),
+        Case(will_pass=False, value=""),
+        Case(will_pass=False, value="test" * 100),
+    ),
 )
 def test_title(case):
     if case.will_pass:
@@ -39,24 +32,20 @@ def test_title(case):
 @pytest.mark.parametrize(
     "case",
     (
-            Case(
-                will_pass=False,
-                value=""
-            ),
-            Case(
-                will_pass=False,
-                value="test" * 10,
-            ),
-            Case(
-                will_pass=True,
-                value="🐍",
-            ),
-            Case(
-                will_pass=True,
-                value="icon",
-            ),
-
-    )
+        Case(will_pass=False, value=""),
+        Case(
+            will_pass=False,
+            value="test" * 10,
+        ),
+        Case(
+            will_pass=True,
+            value="🐍",
+        ),
+        Case(
+            will_pass=True,
+            value="icon",
+        ),
+    ),
 )
 def test_icon(case):
     if case.will_pass:
@@ -67,23 +56,12 @@ def test_icon(case):
 
 
 @pytest.mark.parametrize(
-
     "case",
     (
-            Case(
-                will_pass=False,
-                value=""
-            ),
-            Case(
-                will_pass=False,
-                value=0
-            ),
-            Case(
-                will_pass=True,
-                value=1
-            ),
-
-    )
+        Case(will_pass=False, value=""),
+        Case(will_pass=False, value=0),
+        Case(will_pass=True, value=1),
+    ),
 )
 def test_order_idx(case):
     if case.will_pass:
@@ -100,20 +78,10 @@ def test_order_idx_classmethod():
 @pytest.mark.parametrize(
     "case",
     (
-            Case(
-                will_pass=False,
-                value=""
-            ),
-            Case(
-                will_pass=False,
-                value=0
-            ),
-            Case(
-                will_pass=True,
-                value=1
-            ),
-
-    )
+        Case(will_pass=False, value=""),
+        Case(will_pass=False, value=0),
+        Case(will_pass=True, value=uuid.uuid4()),
+    ),
 )
 def test_pk(case):
     if case.will_pass:
@@ -126,20 +94,10 @@ def test_pk(case):
 @pytest.mark.parametrize(
     "case",
     (
-            Case(
-                will_pass=False,
-                value=""
-            ),
-            Case(
-                will_pass=True,
-                value="text"
-            ),
-            Case(
-                will_pass=False,
-                value="text" * 255
-            ),
-
-    )
+        Case(will_pass=False, value=""),
+        Case(will_pass=True, value="text"),
+        Case(will_pass=False, value="text" * 255),
+    ),
 )
 def test_text(case):
     if case.will_pass:
@@ -152,9 +110,9 @@ def test_text(case):
 @pytest.mark.parametrize(
     "case",
     (
-            Case(will_pass=False, value="some easy title"),
-            Case(will_pass=True, value=True),
-    )
+        Case(will_pass=False, value="some easy title"),
+        Case(will_pass=True, value=True),
+    ),
 )
 def test_is_checked(case):
     if case.will_pass:

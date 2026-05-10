@@ -1,16 +1,9 @@
-from src.application.dto.section import SectionDTO
 from src.domain.values import Icon, Id, OrderIdx, Title
 
 
 class Section:
-    def __init__(
-            self, *,
-            icon: Icon,
-            title: Title,
-            order_idx: OrderIdx,
-            id: Id = None
-    ):
-        self._id = id
+    def __init__(self, *, icon: Icon, title: Title, order_idx: OrderIdx, id: Id = None):
+        self._id = id or Id.default()
         self._icon = icon
         self._title = title
         self._order_idx = order_idx
@@ -30,14 +23,6 @@ class Section:
     @property
     def order_idx(self) -> OrderIdx:
         return self._order_idx
-
-    def to_dto(self) -> SectionDTO:
-        return SectionDTO(
-            id=self._id.value if self._id else None,
-            title=self._title.value,
-            icon=self._icon.value,
-            order_idx=self._order_idx.value
-        )
 
     def __repr__(self) -> str:
         return (

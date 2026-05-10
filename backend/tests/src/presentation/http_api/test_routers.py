@@ -1,6 +1,9 @@
-from fastapi.testclient import TestClient
 from dataclasses import asdict
+
+from fastapi.testclient import TestClient
+
 from src.presentation.http_api.main import app_factory
+
 
 client = TestClient(app_factory())
 

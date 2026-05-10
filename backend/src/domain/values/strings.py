@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 
+from src.domain.errors import IconValidationError, TextValidationError, TitleValidationError
 from src.domain.values.base import BaseValueObject
 
-from src.domain.errors import IconValidationError, TitleValidationError, TextValidationError
 
 ICON_LEN = 5
 TITLE_LEN = 50
@@ -15,10 +15,7 @@ class Icon(BaseValueObject):
 
     def validate(self):
         if not self.value.strip():
-            raise IconValidationError(
-                field="icon",
-                message="Cannot be empty"
-            )
+            raise IconValidationError(field="icon", message="Cannot be empty")
 
         if len(self.value) > ICON_LEN:
             raise IconValidationError(field="icon", message=f"Icon len can be no longer than {ICON_LEN} characters")

@@ -1,8 +1,11 @@
-from src.infrastructure.postgres.repositories import SectionPostgresRepository
-from src.infrastructure.postgres.exceptions import NotFoundError
-from src.domain.values import Id
+import uuid
+
 import pytest
 import pytest_asyncio
+
+from src.domain.values import Id
+from src.infrastructure.postgres.exceptions import NotFoundError
+from src.infrastructure.postgres.repositories import SectionPostgresRepository
 
 
 @pytest_asyncio.fixture
@@ -20,7 +23,7 @@ async def test_save(repo, section):
 async def test_save_and_get(repo, section, logger):
     await repo.save(section)
 
-    result = await repo.get(Id(1))
+    result = await repo.get(section.id)
     logger.info(result)
 
     assert result.icon.value == section.icon.value
@@ -31,4 +34,4 @@ async def test_save_and_get(repo, section, logger):
 @pytest.mark.asyncio
 async def test_get_error(repo):
     with pytest.raises(NotFoundError):
-        await repo.get(Id(1))
+        await repo.get(Id(uuid.uuid4()))

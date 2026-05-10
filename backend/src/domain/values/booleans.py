@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 
-from src.domain.values.base import BaseValueObject
 from src.domain.errors import IsCheckedValidationError
+from src.domain.values.base import BaseValueObject
 
 
 @dataclass(frozen=True, slots=True)

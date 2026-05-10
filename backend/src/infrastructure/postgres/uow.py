@@ -6,7 +6,6 @@ from src.infrastructure.postgres.repositories import SectionPostgresRepository
 
 
 class ImplUnitOfWork(UnitOfWork):
-
     def __init__(self, session: AsyncSession):
         self._session = session
         self.section = SectionPostgresRepository(session)

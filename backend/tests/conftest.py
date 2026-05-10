@@ -21,9 +21,7 @@ def logger_setup():
     ]
     processors = [
         *shared_processors,
-        structlog.dev.ConsoleRenderer(
-            colors=True, exception_formatter=structlog.dev.plain_traceback
-        ),
+        structlog.dev.ConsoleRenderer(colors=True, exception_formatter=structlog.dev.plain_traceback),
     ]
 
     structlog.configure(

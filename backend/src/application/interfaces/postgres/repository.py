@@ -8,7 +8,6 @@ D = TypeVar("D")
 
 
 class Repository[D](ABC):
-
     @abstractmethod
     async def save(self, domain: D): ...
 

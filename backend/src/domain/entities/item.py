@@ -3,16 +3,16 @@ from src.domain.values import Badge, Id, IsChecked, OrderIdx, Text
 
 class Item:
     def __init__(
-            self,
-            *,
-            group_id: Id,
-            text: Text,
-            badge: Badge,
-            order_idx: OrderIdx,
-            is_checked: IsChecked,
-            id: Id = None,
+        self,
+        *,
+        group_id: Id,
+        text: Text,
+        badge: Badge,
+        order_idx: OrderIdx,
+        is_checked: IsChecked,
+        id: Id = None,
     ):
-        self._id = id
+        self._id = id or Id.default()
         self._group_id = group_id
         self._text = text
         self._badge = badge

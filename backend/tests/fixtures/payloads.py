@@ -1,4 +1,5 @@
 import pytest
+
 from src.application.dto.section import SectionDTO
 
 

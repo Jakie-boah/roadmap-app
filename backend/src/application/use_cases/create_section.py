@@ -7,9 +7,9 @@ from src.domain.mapper import map_from_dto_to_section
 
 class CreateSectionUseCase:
     def __init__(
-            self,
-            logger: structlog.BoundLogger,
-            uow: UnitOfWork,
+        self,
+        logger: structlog.BoundLogger,
+        uow: UnitOfWork,
     ):
         self.logger = logger
         self.uow = uow

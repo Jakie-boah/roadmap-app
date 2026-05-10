@@ -1,6 +1,7 @@
 import enum
+import uuid
 
-from sqlalchemy import BigInteger, Boolean, Column, Enum, ForeignKey, Integer, MetaData, String, Table
+from sqlalchemy import UUID, Boolean, Column, Enum, ForeignKey, Integer, MetaData, String, Table
 
 
 metadata = MetaData()
@@ -8,7 +9,7 @@ metadata = MetaData()
 section_table = Table(
     "sections",
     metadata,
-    Column("id", BigInteger, primary_key=True, autoincrement=True),
+    Column("id", UUID(as_uuid=True), primary_key=True, default=uuid.uuid4),
     Column("title", String(50), nullable=False),
     Column("icon", String(32), nullable=False),
     Column("order_idx", Integer, nullable=False),
@@ -17,13 +18,9 @@ section_table = Table(
 group_table = Table(
     "groups",
     metadata,
-    Column("id", BigInteger, primary_key=True, autoincrement=True),
+    Column("id", UUID(as_uuid=True), primary_key=True, default=uuid.uuid4),
     Column("title", String(50), nullable=False),
-    Column(
-        "section_id",
-        BigInteger,
-        ForeignKey("sections.id", ondelete="CASCADE"), nullable=False
-    ),
+    Column("section_id", UUID(as_uuid=True), ForeignKey("sections.id", ondelete="CASCADE"), nullable=False),
     Column("order_idx", Integer, nullable=False),
 )
 
@@ -37,13 +34,8 @@ class BadgeDB(enum.Enum):
 item_table = Table(
     "items",
     metadata,
-    Column("id", BigInteger, primary_key=True, autoincrement=True),
-    Column(
-        "group_id",
-        BigInteger,
-        ForeignKey("groups.id", ondelete="CASCADE"),
-        nullable=False
-    ),
+    Column("id", UUID(as_uuid=True), primary_key=True, default=uuid.uuid4),
+    Column("group_id", UUID, ForeignKey("groups.id", ondelete="CASCADE"), nullable=False),
     Column("text", String(255), nullable=False),
     Column("badge", Enum(BadgeDB), nullable=False),
     Column("order_idx", Integer, nullable=False),

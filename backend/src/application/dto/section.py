@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from uuid import UUID
 
 
 @dataclass(frozen=True, slots=True)
@@ -6,4 +7,4 @@ class SectionDTO:
     icon: str
     title: str
     order_idx: int
-    id: int | None = None
+    id: UUID | None = None
