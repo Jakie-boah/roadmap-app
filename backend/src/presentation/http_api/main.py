@@ -20,7 +20,7 @@ def create_container(config: Config) -> AsyncContainer:
 def create_app() -> FastAPI:
     app = FastAPI(
         title="Roadmap",
-        root_path="/",
+        root_path="/api",
     )
 
     @app.get("/health")

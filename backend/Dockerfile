@@ -10,7 +10,7 @@ WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv
 
 COPY pyproject.toml uv.lock* ./
-RUN uv sync --frozen
+RUN uv sync --frozen --no-install-project
 
 COPY . .
 RUN uv sync --frozen
@@ -20,7 +20,6 @@ FROM python:3.13-slim
 WORKDIR /app
 
 COPY --from=builder /usr/local/bin/uv /usr/local/bin/uv
-COPY --from=builder /root/.local /root/.local
 COPY --from=builder /opt/venv /opt/venv
 COPY --from=builder /app /app
 

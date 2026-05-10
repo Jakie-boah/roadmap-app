@@ -1,9 +1,11 @@
 import { useRoadmap } from "./hooks/useRoadmap";
 import { ProgressBar } from "./components/ProgressBar";
 import { SectionCard } from "./components/SectionCard";
+import { AddSectionForm } from './components/AddSectionForm'
 
 export default function App() {
-  const { sections, toggleItem, totalItems, checkedItems } = useRoadmap();
+  const { sections, toggleItem, totalItems, checkedItems, addSection } = useRoadmap();
+
 
   return (
     <div className="container">
@@ -26,7 +28,12 @@ export default function App() {
             onToggle={toggleItem}
           />
         ))}
+
+        <AddSectionForm
+          orderIdx={sections.length + 1}
+          onAdd={addSection}
+        />
       </div>
     </div>
-  );
+  )
 }
