@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 from src.domain.values.base import BaseValueObject
 
+from src.domain.errors import IconValidationError, TitleValidationError, TextValidationError
 
 ICON_LEN = 5
 TITLE_LEN = 50
@@ -14,10 +15,13 @@ class Icon(BaseValueObject):
 
     def validate(self):
         if not self.value.strip():
-            raise ValueError("Cannot be empty")
+            raise IconValidationError(
+                field="icon",
+                message="Cannot be empty"
+            )
 
         if len(self.value) > ICON_LEN:
-            raise ValueError(f"Icon len can be no longer than {ICON_LEN} characters")
+            raise IconValidationError(field="icon", message="Icon len can be no longer than {ICON_LEN} characters")
 
 
 @dataclass(slots=True, frozen=True)
@@ -26,10 +30,10 @@ class Title(BaseValueObject):
 
     def validate(self):
         if not self.value.strip():
-            raise ValueError("Cannot be empty")
+            raise TitleValidationError(field="title", message="Cannot be empty")
 
         if len(self.value) > TITLE_LEN:
-            raise ValueError(f"Title len can be no longer than {TITLE_LEN} characters")
+            raise TitleValidationError(field="title", message=f"Title len can be no longer than {TITLE_LEN} characters")
 
 
 @dataclass(slots=True, frozen=True)
@@ -38,7 +42,7 @@ class Text(BaseValueObject):
 
     def validate(self):
         if not self.value.strip():
-            raise ValueError("Cannot be empty")
+            raise TextValidationError(field="text", message="Cannot be empty")
 
         if len(self.value) > TEXT_LEN:
-            raise ValueError(f"Text len can be no longer than {TEXT_LEN} characters")
+            raise TextValidationError(field="text", message=f"Text len can be no longer than {TEXT_LEN} characters")

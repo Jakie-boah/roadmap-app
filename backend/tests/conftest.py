@@ -39,4 +39,5 @@ pytest_plugins = [
     "tests.fixtures.domain_entities",
     "tests.fixtures.postgres",
     "tests.fixtures.ioc_container",
+    "tests.fixtures.payloads",
 ]

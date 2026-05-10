@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from src.domain.values.base import BaseValueObject
+from src.domain.errors import IsCheckedValidationError
 
 
 @dataclass(frozen=True, slots=True)
@@ -9,4 +10,4 @@ class IsChecked(BaseValueObject):
 
     def validate(self):
         if not isinstance(self.value, bool):
-            raise ValueError("value must be a boolean")
+            raise IsCheckedValidationError(field="is_checked", message="value must be a boolean")

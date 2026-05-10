@@ -1,8 +1,8 @@
 from sqlalchemy import RowMapping
 
+from src.application.dto.section import SectionDTO
 from src.domain.entities.section import Section
 from src.domain.values import Icon, Id, OrderIdx, Title
-from src.application.dto.section import SectionDTO
 
 
 def map_section_to_domain(row: RowMapping) -> Section:

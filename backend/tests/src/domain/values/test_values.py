@@ -1,7 +1,6 @@
 from src.domain.values import Title, Icon, OrderIdx, Id, Text, IsChecked
-
 import pytest
-
+from src.domain import errors
 from dataclasses import dataclass
 
 
@@ -33,7 +32,7 @@ def test_title(case):
     if case.will_pass:
         assert Title(case.value)
     else:
-        with pytest.raises(ValueError):
+        with pytest.raises(errors.TitleValidationError):
             Title(case.value)
 
 
@@ -63,7 +62,7 @@ def test_icon(case):
     if case.will_pass:
         assert Icon(case.value)
     else:
-        with pytest.raises(ValueError):
+        with pytest.raises(errors.IconValidationError):
             Icon(case.value)
 
 
@@ -90,7 +89,7 @@ def test_order_idx(case):
     if case.will_pass:
         assert OrderIdx(case.value)
     else:
-        with pytest.raises(ValueError):
+        with pytest.raises(errors.OrderIdxValidationError):
             OrderIdx(case.value)
 
 
@@ -120,7 +119,7 @@ def test_pk(case):
     if case.will_pass:
         assert Id(case.value)
     else:
-        with pytest.raises(ValueError):
+        with pytest.raises(errors.IdValidationError):
             Id(case.value)
 
 
@@ -146,7 +145,7 @@ def test_text(case):
     if case.will_pass:
         assert Text(case.value)
     else:
-        with pytest.raises(ValueError):
+        with pytest.raises(errors.TextValidationError):
             Text(case.value)
 
 
@@ -161,7 +160,5 @@ def test_is_checked(case):
     if case.will_pass:
         assert IsChecked(case.value)
     else:
-        with pytest.raises(ValueError):
+        with pytest.raises(errors.IsCheckedValidationError):
             IsChecked(case.value)
-
-

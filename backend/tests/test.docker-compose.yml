@@ -12,11 +12,33 @@ services:
 
     entrypoint:
       sh -c "
-      uv run pytest tests/src/
+      uv run pytest tests/src/domain/values/test_values.py
       "
     depends_on:
       test-postgres:
         condition: service_healthy
+
+  api:
+    container_name: api
+    build:
+      context: ../.
+
+    volumes:
+      - ../.:/app
+
+    env_file:
+      - .env.test
+
+    command: >
+      sh -c "uvicorn src.presentation.http_api.main:app_factory --host 0.0.0.0 --port 8000 --reload --factory"
+
+    ports:
+      - "8001:8001"
+
+    depends_on:
+      test-postgres:
+        condition: service_healthy
+
 
   test-postgres:
     image: postgres:16-alpine

@@ -1,6 +1,7 @@
-from src.domain.entities.section import Section
 import structlog
+
 from src.application.interfaces.postgres.uow import UnitOfWork
+from src.domain.entities.section import Section
 from src.domain.mapper import map_from_dto_to_section
 
 
