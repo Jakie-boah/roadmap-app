@@ -8,7 +8,7 @@ from src.domain.errors import ValidationError
 from fastapi.responses import JSONResponse
 
 
-class CustomMiddleware(BaseHTTPMiddleware):
+class ErrorHandlerMiddleware(BaseHTTPMiddleware):
     def __init__(self, app):
         super().__init__(app)
 
