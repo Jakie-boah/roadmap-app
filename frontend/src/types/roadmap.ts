@@ -2,7 +2,7 @@ export type Badge = "must" | "deep" | "nice"
 
 
 export interface CheckItem {
-    id: number;
+    id: string;
     text: string;
     badge: Badge;
     group: string;
@@ -11,9 +11,10 @@ export interface CheckItem {
 
 
 export interface Section {
-    id: number;
+    id: string;
     icon: string;
     title: string;
+    order_idx: number;
     items: CheckItem[];
 }
 

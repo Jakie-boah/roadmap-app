@@ -6,7 +6,7 @@ import {api} from '../api/client'
 export function useRoadmap() {
     const [sections, setSections] = useState<RoadmapData>(MOCK_DATA)
 
-    const toggleItem = (itemId: number) => {
+    const toggleItem = (itemId: string) => {
         setSections(prev =>
             prev.map(section => ({
                 ...section,
@@ -22,13 +22,10 @@ export function useRoadmap() {
     const addSection = async (icon: string, title: string, orderIdx: number) => {
         const response = await api.createSection({icon, title, order_idx: orderIdx})
 
-        console.log(response)
-
-        // бек вернул ok — рисуем то что отправили
         setSections(prev => [
             ...prev,
             {
-                id: response.id, // временный id пока не перезагрузим данные
+                id: response.id,
                 icon,
                 title,
                 order_idx: orderIdx,
