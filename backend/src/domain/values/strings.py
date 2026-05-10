@@ -21,7 +21,7 @@ class Icon(BaseValueObject):
             )
 
         if len(self.value) > ICON_LEN:
-            raise IconValidationError(field="icon", message="Icon len can be no longer than {ICON_LEN} characters")
+            raise IconValidationError(field="icon", message=f"Icon len can be no longer than {ICON_LEN} characters")
 
 
 @dataclass(slots=True, frozen=True)

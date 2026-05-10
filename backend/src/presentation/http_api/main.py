@@ -5,6 +5,7 @@ from src.infrastructure.config.config_loader import load_config_from_env
 from src.infrastructure.config.config_storage import Config
 from src.infrastructure.ioc_container import LoggerProvider, PostgresProvider, UseCaseProvider
 from src.presentation.http_api.router import router
+from src.presentation.http_api.middleware import CustomMiddleware
 
 
 def create_container(config: Config) -> AsyncContainer:
@@ -27,7 +28,7 @@ def create_app() -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(router)
-
+    app.add_middleware(CustomMiddleware)
     return app
 
 

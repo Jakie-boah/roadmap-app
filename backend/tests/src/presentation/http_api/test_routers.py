@@ -23,4 +23,4 @@ def test_section_creation_errors(logger, section_dto):
     response = client.post("/roadmap/section", json=wrong_dto)
 
     logger.info(response.json())
-    assert response.status_code == 200
+    assert response.status_code == 400

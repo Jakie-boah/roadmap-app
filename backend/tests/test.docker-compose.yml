@@ -12,7 +12,7 @@ services:
 
     entrypoint:
       sh -c "
-      uv run pytest tests/src/domain/values/test_values.py
+      uv run pytest tests/src/
       "
     depends_on:
       test-postgres:
