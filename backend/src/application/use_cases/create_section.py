@@ -19,3 +19,5 @@ class CreateSectionUseCase:
 
         await self.uow.section.save(section)
         await self.uow.commit()
+
+        return section

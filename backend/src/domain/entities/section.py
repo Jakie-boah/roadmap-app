@@ -1,3 +1,4 @@
+from src.application.dto.section import SectionDTO
 from src.domain.values import Icon, Id, OrderIdx, Title
 
 
@@ -29,6 +30,14 @@ class Section:
     @property
     def order_idx(self) -> OrderIdx:
         return self._order_idx
+
+    def to_dto(self) -> SectionDTO:
+        return SectionDTO(
+            id=self._id.value if self._id else None,
+            title=self._title.value,
+            icon=self._icon.value,
+            order_idx=self._order_idx.value
+        )
 
     def __repr__(self) -> str:
         return (

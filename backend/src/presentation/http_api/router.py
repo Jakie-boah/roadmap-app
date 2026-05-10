@@ -15,5 +15,5 @@ async def create_section(
         payload: SectionDTO,
         use_case: FromDishka[CreateSectionUseCase]
 ):
-    await use_case(payload)
-    return JSONResponse({"status": "ok"})
+    result = await use_case(payload)
+    return result.to_dto()
