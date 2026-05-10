@@ -1,55 +1,38 @@
-import {useState} from "react";
-import type {Section} from "../types/roadmap";
-import {CheckItem} from "./CheckItem";
-
+import {useState} from "react"
+import type {Section} from "../types/roadmap"
+import {CheckItem} from "./CheckItem"
+import {AddGroupForm} from "./AddGroupForm"
 
 interface Props {
-    section: Section;
-    sectionIndex: number;
-    onToggle: (id: number) => void;
+    section: Section
+    sectionIndex: number
+    onToggle: (id: string) => void
+    onAddGroup: (sectionId: string, title: string) => Promise<void>
 }
 
+export function SectionCard({section, sectionIndex, onToggle, onAddGroup}: Props) {
+    const [collapsed, setCollapsed] = useState(false)
 
-export function SectionCard({section, sectionIndex, onToggle}: Props) {
-    // локальный стейт — только этот компонент знает открыт он или нет
-    // в useRoadmap это не нужно — это чисто UI состояние
-    const [collapsed, setCollapsed] = useState(false);
-
-    const checkedCount = section.items.filter((i) => i.is_checked).length;
-    const totalCount = section.items.length;
-
-    // группируем айтемы по полю group
-    // аналог itertools.groupby в Python
-    const groups = section.items.reduce<Record<string, typeof section.items>>(
-        (acc, item) => {
-            if (!acc[item.group]) acc[item.group] = [];
-            acc[item.group].push(item);
-            return acc;
-        },
-        {}
-    );
+    const checkedCount = section.group.flatMap(g => g.items).filter(i => i.is_checked).length
+    const totalCount = section.group.flatMap(g => g.items).length
 
     return (
         <div className={`section s${sectionIndex} ${collapsed ? "collapsed" : ""}`}>
-            {/* section header — кликабельный */}
             <div
                 className="section-header"
-                onClick={() => setCollapsed((prev) => !prev)}
+                onClick={() => setCollapsed(prev => !prev)}
             >
                 <div className="section-icon">{section.icon}</div>
                 <div className="section-title">{section.title}</div>
-                <div className="section-progress">
-                    {checkedCount}/{totalCount}
-                </div>
+                <div className="section-progress">{checkedCount}/{totalCount}</div>
                 <div className="section-toggle">▼</div>
             </div>
 
-            {/* section body — список айтемов по группам */}
             <div className="section-body">
-                {Object.entries(groups).map(([groupName, items]) => (
-                    <div key={groupName}>
-                        <div className="subsection-title">{groupName}</div>
-                        {items.map((item) => (
+                {section.group.map(group => (
+                    <div key={group.id}>
+                        <div className="subsection-title">{group.title}</div>
+                        {group.items.map(item => (
                             <CheckItem
                                 key={item.id}
                                 item={item}
@@ -58,7 +41,14 @@ export function SectionCard({section, sectionIndex, onToggle}: Props) {
                         ))}
                     </div>
                 ))}
+
+                {/* кнопка добавления группы — всегда видна */}
+                <AddGroupForm
+                    sectionId={section.id}
+                    orderIdx={section.group.length + 1}
+                    onAdd={(title) => onAddGroup(section.id, title)}
+                />
             </div>
         </div>
-    );
+    )
 }

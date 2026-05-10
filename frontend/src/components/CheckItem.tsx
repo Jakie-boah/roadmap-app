@@ -1,8 +1,8 @@
-import type {CheckItem as CheckItemType} from "../types/roadmap.ts";
+import type {Item as CheckItemType} from "../types/roadmap.ts";
 
 interface Props {
     item: CheckItemType;
-    onToggle: (id: number) => void;
+    onToggle: (id: string) => void;
 }
 
 

@@ -10,11 +10,14 @@ export function useRoadmap() {
         setSections(prev =>
             prev.map(section => ({
                 ...section,
-                items: section.items.map(item =>
-                    item.id === itemId
-                        ? {...item, is_checked: !item.is_checked}
-                        : item
-                ),
+                group: section.group.map(group => ({
+                    ...group,
+                    items: group.items.map(item =>
+                        item.id === itemId
+                            ? {...item, is_checked: !item.is_checked}
+                            : item
+                    ),
+                })),
             }))
         )
     }
@@ -29,13 +32,46 @@ export function useRoadmap() {
                 icon,
                 title,
                 order_idx: orderIdx,
-                items: [],
+                group: [],
             }
         ])
     }
 
-    const totalItems = sections.flatMap(s => s.items).length
-    const checkedItems = sections.flatMap(s => s.items).filter(i => i.is_checked).length
+    const totalItems = sections
+        .flatMap(s => s.group)
+        .flatMap(g => g.items).length
+    const checkedItems = sections
+        .flatMap(s => s.group)
+        .flatMap(g => g.items)
+        .filter(i => i.is_checked).length
 
-    return {sections, toggleItem, totalItems, checkedItems, addSection}
+
+    const addGroup = async (sectionId: string, title: string) => {
+        const orderIdx = sections
+            .find(s => s.id === sectionId)
+            ?.group.length ?? 0 + 1
+
+        const response = await api.createGroup({
+            title,
+            section_id: sectionId,
+            order_idx: orderIdx,
+        })
+
+        setSections(prev => prev.map(section =>
+            section.id === sectionId
+                ? {
+                    ...section,
+                    group: [...section.group, {
+                        id: response.id,
+                        title,
+                        section_id: sectionId,
+                        order_idx: orderIdx,
+                        items: [],
+                    }]
+                }
+                : section
+        ))
+    }
+
+    return {sections, toggleItem, totalItems, checkedItems, addSection, addGroup}
 }
