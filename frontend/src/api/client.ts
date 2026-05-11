@@ -24,13 +24,13 @@ export const api = {
         }),
 
     createGroup: (data: { title: string; section_id: string; order_idx: number }) =>
-        request<Group>('roadmap/group', {
+        request<Group>('/roadmap/group', {
             method: 'POST',
             body: JSON.stringify(data)
         }),
 
     createItem: (data: { group_id: string; text: string; badge: string; order_idx: number; is_checked: boolean }) =>
-        request<Item>('roadmap/item', {
+        request<Item>('/roadmap/item', {
             method: 'POST',
             body: JSON.stringify(data)
         }),

@@ -27,7 +27,7 @@ class Section:
     def __repr__(self) -> str:
         return (
             f"Section("
-            f"id={self._id.value if self._id else None}, "
+            f"id={self._id.value}, "
             f"title={self._title.value!r}, "
             f"icon={self._icon.value!r}, "
             f"order_idx={self._order_idx.value}"

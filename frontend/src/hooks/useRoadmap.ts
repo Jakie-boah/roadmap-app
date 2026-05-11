@@ -47,9 +47,9 @@ export function useRoadmap() {
 
 
     const addGroup = async (sectionId: string, title: string) => {
-        const orderIdx = sections
+        const orderIdx = (sections
             .find(s => s.id === sectionId)
-            ?.group.length ?? 0 + 1
+            ?.group.length ?? 0) + 1
 
         const response = await api.createGroup({
             title,

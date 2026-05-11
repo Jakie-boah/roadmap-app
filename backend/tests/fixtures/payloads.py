@@ -1,5 +1,6 @@
 import pytest
 
+from src.application.dto.group import GroupDTO
 from src.application.dto.section import SectionDTO
 
 

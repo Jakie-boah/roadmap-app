@@ -1,29 +1,49 @@
 from dataclasses import asdict
 
+import pytest
 from fastapi.testclient import TestClient
 
+from src.application.dto.group import GroupDTO
 from src.presentation.http_api.main import app_factory
 
 
-client = TestClient(app_factory())
+@pytest.fixture
+def client():
+    with TestClient(app_factory()) as c:
+        yield c
 
-
-def test_health():
+def test_health(client):
     response = client.get("/health")
     assert response.status_code == 200
 
 
-def test_section_creation(logger, section_dto):
+def test_section_creation(logger, client, section_dto):
     response = client.post("/roadmap/section", json=asdict(section_dto))
 
     logger.info(response.json())
     assert response.status_code == 200
 
 
-def test_section_creation_errors(logger, section_dto):
+def test_section_creation_errors(logger,client,  section_dto):
     wrong_dto = asdict(section_dto)
     wrong_dto["icon"] = "r" * 100
     response = client.post("/roadmap/section", json=wrong_dto)
 
     logger.info(response.json())
     assert response.status_code == 400
+
+
+def test_group_creation(logger,client,  section_dto):
+    response = client.post("/roadmap/section", json=asdict(section_dto))
+
+    dto = GroupDTO(
+        section_id=response.json()["id"],
+        title="title",
+        order_idx=1,
+
+    )
+    response = client.post("/roadmap/group", json=asdict(dto))
+
+    logger.info(response.json())
+
+    assert response.status_code == 200
