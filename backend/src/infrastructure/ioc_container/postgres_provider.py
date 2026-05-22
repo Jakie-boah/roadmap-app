@@ -8,9 +8,13 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
+from src.application.interfaces.postgres.services import SectionOrderService
 from src.application.interfaces.postgres.uow import UnitOfWork
+from src.application.interfaces.reader.roadmap import RoadMapReader
 from src.infrastructure.config.config_storage import Config
+from src.infrastructure.postgres.services import ImplSectionOrderService
 from src.infrastructure.postgres.uow import ImplUnitOfWork
+from src.infrastructure.reader.roadmap import ImplRoadMapReader
 
 
 class PostgresProvider(Provider):
@@ -35,8 +39,8 @@ class PostgresProvider(Provider):
 
     @provide(scope=Scope.REQUEST)
     async def get_session(
-        self,
-        session_poll: async_sessionmaker,
+            self,
+            session_poll: async_sessionmaker,
     ) -> AsyncIterable[AsyncSession]:
         session = session_poll()
         yield session
@@ -45,3 +49,11 @@ class PostgresProvider(Provider):
     @provide(scope=Scope.REQUEST)
     async def get_uow_instance(self, session: AsyncSession) -> UnitOfWork:
         return ImplUnitOfWork(session=session)
+
+    @provide(scope=Scope.REQUEST)
+    async def get_roadmap(self, session: AsyncSession) -> RoadMapReader:
+        return ImplRoadMapReader(session=session)
+
+    @provide(scope=Scope.REQUEST)
+    async def get_section_order_service(self, session: AsyncSession) -> SectionOrderService:
+        return ImplSectionOrderService(session=session)

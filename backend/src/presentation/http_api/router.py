@@ -3,9 +3,12 @@ from dishka.integrations.fastapi import inject
 from fastapi import APIRouter
 
 from src.application.dto.group import GroupDTO
+from src.application.dto.item import ItemDTO
 from src.application.dto.section import SectionDTO
 from src.application.use_cases.create_group import CreateGroupUseCase
+from src.application.use_cases.create_item import CreateItemUseCase
 from src.application.use_cases.create_section import CreateSectionUseCase
+
 
 router = APIRouter(prefix="/roadmap")
 
@@ -32,4 +35,18 @@ async def create_group(payload: GroupDTO, use_case: FromDishka[CreateGroupUseCas
         title=group.title.value,
         section_id=group.section_id.value,
         order_idx=group.order_idx.value,
+    )
+
+
+@router.post("/item")
+@inject
+async def create_item(payload: ItemDTO, use_case: FromDishka[CreateItemUseCase]) -> ItemDTO:
+    item = await use_case(payload)
+    return ItemDTO(
+        id=item.id.value,
+        order_idx=item.order_idx.value,
+        text=item.text.value,
+        is_checked=item.is_checked.value,
+        group_id=item.group_id.value,
+        badge=item.badge,
     )

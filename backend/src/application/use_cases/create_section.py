@@ -1,9 +1,9 @@
 import structlog
 
+from src.application.dto.section import SectionDTO
 from src.application.interfaces.postgres.uow import UnitOfWork
 from src.domain.entities.section import Section
 from src.domain.mapper import map_from_dto_to_section
-from src.application.dto.section import SectionDTO
 
 
 class CreateSectionUseCase:

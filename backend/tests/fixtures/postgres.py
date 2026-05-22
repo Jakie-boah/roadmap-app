@@ -1,21 +1,13 @@
-import pytest
 import pytest_asyncio
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, AsyncEngine
 
 from src.infrastructure.postgres.tables import metadata
-from src.infrastructure.postgres.uow import ImplUnitOfWork
+from src.application.interfaces.postgres.uow import UnitOfWork
 
 
 @pytest_asyncio.fixture(scope="session")
-async def engine(config):
-    engine = create_async_engine(config.db_dsn, echo=False, pool_pre_ping=True)
-    yield engine
-    await engine.dispose()
-
-
-@pytest_asyncio.fixture(scope="session")
-async def session_maker(engine):
-    return async_sessionmaker(bind=engine, expire_on_commit=False)
+async def engine(container_app, logger):
+    return await container_app.get(AsyncEngine)
 
 
 @pytest_asyncio.fixture(scope="function", autouse=True)
@@ -28,16 +20,10 @@ async def setup_db(engine, logger):
 
 
 @pytest_asyncio.fixture(scope="function")
-async def session(engine):
-    async_session = async_sessionmaker(
-        engine,
-        class_=AsyncSession,
-        expire_on_commit=False,
-    )
-    async with async_session() as session:
-        yield session
+async def session(engine, container):
+    yield await container.get(AsyncSession)
 
 
-@pytest.fixture
-def uow(session):
-    return ImplUnitOfWork(session)
+@pytest_asyncio.fixture
+async def uow(container):
+    return await container.get(UnitOfWork)

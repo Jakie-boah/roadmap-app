@@ -1,4 +1,4 @@
-export type Badge = "must" | "deep" | "nice"
+export type Badge = "Must Know" | "Deep Dive" | "Nice to Have"
 
 
 export interface Item {
@@ -6,6 +6,7 @@ export interface Item {
     text: string;
     badge: Badge;
     group: string;
+    order_idx: number;
     is_checked: boolean;
 }
 

@@ -4,7 +4,7 @@ import {SectionCard} from "./components/SectionCard";
 import {AddSectionForm} from './components/AddSectionForm'
 
 export default function App() {
-    const {sections, toggleItem, totalItems, checkedItems, addSection, addGroup} = useRoadmap();
+    const {sections, toggleItem, totalItems, checkedItems, addSection, addGroup, addItem} = useRoadmap();
 
 
     return (
@@ -27,6 +27,7 @@ export default function App() {
                         sectionIndex={index}
                         onToggle={toggleItem}
                         onAddGroup={addGroup}
+                        onAddItem={addItem}
                     />
                 ))}
 

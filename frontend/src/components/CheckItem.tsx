@@ -14,9 +14,9 @@ const BADGE_STYLES: Record<string, string> = {
 
 
 const BADGE_LABELS: Record<string, string> = {
-    must: "must know",
-    deep: "deep dive",
-    nice: "nice to have",
+    "Must Know": "Must Know",
+    "Deep Dive": "Deep Dive",
+    "Nice to Have": "Nice to Have",
 };
 
 

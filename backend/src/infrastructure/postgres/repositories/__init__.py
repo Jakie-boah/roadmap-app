@@ -1,4 +1,6 @@
-from .section import SectionPostgresRepository
 from .group import GroupPostgresRepository
+from .item import ItemPostgresRepository
+from .section import SectionPostgresRepository
 
-__all__ = ["SectionPostgresRepository", "GroupPostgresRepository"]
+
+__all__ = ["GroupPostgresRepository", "ItemPostgresRepository", "SectionPostgresRepository"]

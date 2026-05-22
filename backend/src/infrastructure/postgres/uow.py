@@ -2,7 +2,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.application.interfaces.postgres.uow import UnitOfWork
-from src.infrastructure.postgres.repositories import SectionPostgresRepository, GroupPostgresRepository
+from src.infrastructure.postgres.repositories import (
+    GroupPostgresRepository,
+    ItemPostgresRepository,
+    SectionPostgresRepository,
+)
 
 
 class ImplUnitOfWork(UnitOfWork):
@@ -10,6 +14,7 @@ class ImplUnitOfWork(UnitOfWork):
         self._session = session
         self.section = SectionPostgresRepository(session)
         self.group = GroupPostgresRepository(session)
+        self.item = ItemPostgresRepository(session)
 
     async def commit(self) -> None:
         try:

@@ -1,16 +1,19 @@
 import {useState} from "react"
-import type {Section} from "../types/roadmap"
+import type {Section, Badge} from "../types/roadmap"
 import {CheckItem} from "./CheckItem"
 import {AddGroupForm} from "./AddGroupForm"
+import {AddItemForm} from "./AddItemForm"  // ← добавь
 
 interface Props {
     section: Section
     sectionIndex: number
     onToggle: (id: string) => void
     onAddGroup: (sectionId: string, title: string) => Promise<void>
+    onAddItem: (groupId: string, text: string, badge: Badge) => Promise<void>
+
 }
 
-export function SectionCard({section, sectionIndex, onToggle, onAddGroup}: Props) {
+export function SectionCard({section, sectionIndex, onToggle, onAddGroup, onAddItem}: Props) {
     const [collapsed, setCollapsed] = useState(false)
 
     const checkedCount = section.group.flatMap(g => g.items).filter(i => i.is_checked).length
@@ -32,6 +35,7 @@ export function SectionCard({section, sectionIndex, onToggle, onAddGroup}: Props
                 {section.group.map(group => (
                     <div key={group.id}>
                         <div className="subsection-title">{group.title}</div>
+
                         {group.items.map(item => (
                             <CheckItem
                                 key={item.id}
@@ -39,9 +43,14 @@ export function SectionCard({section, sectionIndex, onToggle, onAddGroup}: Props
                                 onToggle={onToggle}
                             />
                         ))}
+
+                        <AddItemForm
+                            groupId={group.id}
+                            orderIdx={group.items.length + 1}
+                            onAdd={(text: string, badge: Badge) => onAddItem(group.id, text, badge)}
+                        />
                     </div>
                 ))}
-
                 {/* кнопка добавления группы — всегда видна */}
                 <AddGroupForm
                     sectionId={section.id}

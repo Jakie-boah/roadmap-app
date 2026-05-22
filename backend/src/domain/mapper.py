@@ -1,10 +1,12 @@
 from sqlalchemy import RowMapping
 
-from src.application.dto.section import SectionDTO
 from src.application.dto.group import GroupDTO
+from src.application.dto.item import ItemDTO
+from src.application.dto.section import SectionDTO
 from src.domain.entities.group import Group
+from src.domain.entities.item import Item
 from src.domain.entities.section import Section
-from src.domain.values import Icon, Id, OrderIdx, Title
+from src.domain.values import Badge, Icon, Id, IsChecked, OrderIdx, Text, Title
 
 
 def map_section_to_domain(row: RowMapping) -> Section:
@@ -31,6 +33,28 @@ def map_from_dto_to_group(payload: GroupDTO) -> Group:
         title=Title(payload.title),
         order_idx=OrderIdx(payload.order_idx),
         section_id=Id(payload.section_id),
+    )
+
+
+def map_from_dto_to_item(payload: ItemDTO) -> Item:
+    return Item(
+        id=Id(payload.id) if payload.id else None,
+        text=Text(payload.text),
+        is_checked=IsChecked(payload.is_checked),
+        group_id=Id(payload.group_id),
+        order_idx=OrderIdx(payload.order_idx),
+        badge=payload.badge,
+    )
+
+
+def map_item_to_domain(row: RowMapping) -> Item:
+    return Item(
+        id=Id(row.id),
+        text=Text(row.text),
+        order_idx=OrderIdx(row.order_idx),
+        is_checked=IsChecked(row.is_checked),
+        group_id=Id(row.group_id),
+        badge=Badge(row.badge.value),
     )
 
 

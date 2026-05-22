@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.application.dto.group import GroupDTO
+from src.application.dto.item import ItemDTO
 from src.presentation.http_api.main import app_factory
 
 
@@ -11,6 +12,7 @@ from src.presentation.http_api.main import app_factory
 def client():
     with TestClient(app_factory()) as c:
         yield c
+
 
 def test_health(client):
     response = client.get("/health")
@@ -24,7 +26,7 @@ def test_section_creation(logger, client, section_dto):
     assert response.status_code == 200
 
 
-def test_section_creation_errors(logger,client,  section_dto):
+def test_section_creation_errors(logger, client, section_dto):
     wrong_dto = asdict(section_dto)
     wrong_dto["icon"] = "r" * 100
     response = client.post("/roadmap/section", json=wrong_dto)
@@ -33,7 +35,7 @@ def test_section_creation_errors(logger,client,  section_dto):
     assert response.status_code == 400
 
 
-def test_group_creation(logger,client,  section_dto):
+def test_group_creation(logger, client, section_dto):
     response = client.post("/roadmap/section", json=asdict(section_dto))
 
     dto = GroupDTO(
@@ -46,4 +48,26 @@ def test_group_creation(logger,client,  section_dto):
 
     logger.info(response.json())
 
+    assert response.status_code == 200
+
+
+def test_item_creation(logger, client, section_dto):
+    response = client.post("/roadmap/section", json=asdict(section_dto))
+
+    dto = GroupDTO(
+        section_id=response.json()["id"],
+        title="title",
+        order_idx=1,
+
+    )
+    response = client.post("/roadmap/group", json=asdict(dto))
+    item = ItemDTO(
+        group_id=response.json()["id"],
+        badge="Must Know",
+        text="text",
+        is_checked=False,
+        order_idx=1,
+    )
+    response = client.post("/roadmap/item", json=asdict(item))
+    logger.info(response.json())
     assert response.status_code == 200

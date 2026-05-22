@@ -1,8 +1,9 @@
 import structlog
-from src.domain.entities.group import Group
-from src.application.interfaces.postgres.uow import UnitOfWork
-from src.domain.mapper import map_from_dto_to_group
+
 from src.application.dto.group import GroupDTO
+from src.application.interfaces.postgres.uow import UnitOfWork
+from src.domain.entities.group import Group
+from src.domain.mapper import map_from_dto_to_group
 
 
 class CreateGroupUseCase:

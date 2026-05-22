@@ -37,7 +37,8 @@ item_table = Table(
     Column("id", UUID(as_uuid=True), primary_key=True, default=uuid.uuid4),
     Column("group_id", UUID, ForeignKey("groups.id", ondelete="CASCADE"), nullable=False),
     Column("text", String(255), nullable=False),
-    Column("badge", Enum(BadgeDB), nullable=False),
+    # Column("badge", Enum(BadgeDB), nullable=False),
+    Column("badge", Enum(BadgeDB, values_callable=lambda x: [e.value for e in x]), nullable=False),
     Column("order_idx", Integer, nullable=False),
     Column("is_checked", Boolean, default=False, nullable=False),
 )

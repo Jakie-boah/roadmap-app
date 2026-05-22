@@ -42,3 +42,16 @@ class Item:
     @property
     def is_checked(self) -> IsChecked:
         return self._is_checked
+
+
+    def __repr__(self) -> str:
+        return (
+            f"Group("
+            f"id={self._id.value}, "
+            f"text={self._text.value}, "
+            f"group_id={self.group_id.value}, "
+            f"badge={self.badge.value}, "
+            f"is_checked={self.is_checked.value}, "
+            f"order_idx={self._order_idx.value}"
+            f")"
+        )
