@@ -1,9 +1,12 @@
 import pytest
+import pytest_asyncio
+import uuid
+from copy import deepcopy
 
 from src.domain.entities.section import Section
 from src.domain.entities.group import Group
 from src.domain.entities.item import Item
-from src.domain.values import Icon, OrderIdx, Title, Text, Badge, IsChecked
+from src.domain.values import Icon, OrderIdx, Title, Text, Badge, IsChecked, Id
 
 
 @pytest.fixture
@@ -19,6 +22,7 @@ def group(section):
         order_idx=OrderIdx(1),
     )
 
+
 @pytest.fixture
 def item(group):
     return Item(
@@ -28,3 +32,21 @@ def item(group):
         order_idx=OrderIdx(1),
         is_checked=IsChecked(True),
     )
+
+
+@pytest_asyncio.fixture
+async def insert_couple_sections(section, uow) -> list[Section]:
+    done = []
+
+    for order in range(1, 6):
+        section = deepcopy(section)
+
+        section._id = Id(uuid.uuid4())
+        section._order_idx = OrderIdx(order)
+
+        await uow.section.save(section)
+
+        done.append(section)
+
+    await uow.commit()
+    return done

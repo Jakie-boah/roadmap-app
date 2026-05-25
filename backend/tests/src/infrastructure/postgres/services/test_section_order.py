@@ -1,12 +1,9 @@
 import random
 
 from src.application.interfaces.postgres.services import SectionOrderService
-from copy import deepcopy
 import pytest
 import pytest_asyncio
-from src.domain.values import Id, OrderIdx
-from src.domain.entities.section import Section
-import uuid
+from src.domain.values import OrderIdx
 
 from src.infrastructure.postgres.tables import section_table
 from sqlalchemy import select
@@ -15,24 +12,6 @@ from sqlalchemy import select
 @pytest_asyncio.fixture
 async def section_order_service(container):
     return await container.get(SectionOrderService)
-
-
-@pytest_asyncio.fixture
-async def insert_couple_sections(section, uow) -> list[Section]:
-    done = []
-
-    for order in range(1, 6):
-        section = deepcopy(section)
-
-        section._id = Id(uuid.uuid4())
-        section._order_idx = OrderIdx(order)
-
-        await uow.section.save(section)
-
-        done.append(section)
-
-    await uow.commit()
-    return done
 
 
 @pytest.mark.asyncio

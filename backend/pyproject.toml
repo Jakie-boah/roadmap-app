@@ -9,6 +9,7 @@ dependencies = [
     "asyncpg>=0.31.0",
     "dishka>=1.10.1",
     "fastapi>=0.136.1",
+    "pytest-mock>=3.15.1",
     "python-dotenv>=1.2.2",
     "rust-just>=1.50.0",
     "sqlalchemy>=2.0.49",

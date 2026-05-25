@@ -2,7 +2,7 @@ from sqlalchemy import RowMapping
 
 from src.application.dto.group import GroupDTO
 from src.application.dto.item import ItemDTO
-from src.application.dto.section import SectionDTO
+from src.application.dto.section import SectionDTO, SectionOrderDTO
 from src.domain.entities.group import Group
 from src.domain.entities.item import Item
 from src.domain.entities.section import Section
@@ -65,3 +65,10 @@ def map_group_to_domain(row: RowMapping) -> Group:
         order_idx=OrderIdx(row.order_idx),
         section_id=Id(row.section_id),
     )
+
+
+def map_section_order_payload(payload: list[SectionOrderDTO]) -> list[tuple[Id, OrderIdx]]:
+    return [
+        (Id(section.section_id), OrderIdx(section.order_idx))
+        for section in payload
+    ]

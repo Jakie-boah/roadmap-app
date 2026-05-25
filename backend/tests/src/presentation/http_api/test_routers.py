@@ -7,6 +7,9 @@ from src.application.dto.group import GroupDTO
 from src.application.dto.item import ItemDTO
 from src.presentation.http_api.main import app_factory
 
+import random
+import uuid
+
 
 @pytest.fixture
 def client():
@@ -69,5 +72,27 @@ def test_item_creation(logger, client, section_dto):
         order_idx=1,
     )
     response = client.post("/roadmap/item", json=asdict(item))
+    logger.info(response.json())
+    assert response.status_code == 200
+
+
+def test_change_section_order(logger, client, mocker):
+    mock_use_case = mocker.patch(
+        "src.infrastructure.postgres.services.section_order.ImplSectionOrderService.bulk_update_order")
+
+    mock_use_case.return_value = None
+
+    random_range = list(range(1, 10))
+    random.shuffle(random_range)
+
+    payload_data = {
+        "new_order":
+            [
+                {"section_id": str(uuid.uuid4()), "order_idx": order}
+                for order in random_range
+            ]
+    }
+    logger.info(payload_data)
+    response = client.patch("/roadmap/section/order", json=payload_data)
     logger.info(response.json())
     assert response.status_code == 200

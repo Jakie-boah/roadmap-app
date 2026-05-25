@@ -4,11 +4,11 @@ from fastapi import APIRouter
 
 from src.application.dto.group import GroupDTO
 from src.application.dto.item import ItemDTO
-from src.application.dto.section import SectionDTO
+from src.application.dto.section import SectionDTO, ChangeSectionsOrderDTO
+from src.application.use_cases.change_section_order import ChangeSectionOrderUseCase
 from src.application.use_cases.create_group import CreateGroupUseCase
 from src.application.use_cases.create_item import CreateItemUseCase
 from src.application.use_cases.create_section import CreateSectionUseCase
-
 
 router = APIRouter(prefix="/roadmap")
 
@@ -50,3 +50,13 @@ async def create_item(payload: ItemDTO, use_case: FromDishka[CreateItemUseCase])
         group_id=item.group_id.value,
         badge=item.badge,
     )
+
+
+@router.patch("/section/order")
+@inject
+async def change_section_order(
+        payload: ChangeSectionsOrderDTO,
+        use_case: FromDishka[ChangeSectionOrderUseCase]
+):
+    await use_case(payload)
+    return payload
