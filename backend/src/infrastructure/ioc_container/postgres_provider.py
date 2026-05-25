@@ -8,11 +8,11 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from src.application.interfaces.postgres.services import SectionOrderService
+from src.application.interfaces.postgres.services import GroupOrderService, SectionOrderService
 from src.application.interfaces.postgres.uow import UnitOfWork
 from src.application.interfaces.reader.roadmap import RoadMapReader
 from src.infrastructure.config.config_storage import Config
-from src.infrastructure.postgres.services import ImplSectionOrderService
+from src.infrastructure.postgres.services import ImplGroupOrderService, ImplSectionOrderService
 from src.infrastructure.postgres.uow import ImplUnitOfWork
 from src.infrastructure.reader.roadmap import ImplRoadMapReader
 
@@ -57,3 +57,10 @@ class PostgresProvider(Provider):
     @provide(scope=Scope.REQUEST)
     async def get_section_order_service(self, session: AsyncSession) -> SectionOrderService:
         return ImplSectionOrderService(session=session)
+
+
+    @provide(scope=Scope.REQUEST)
+    async def get_group_order_service(self, session: AsyncSession) -> GroupOrderService:
+        return ImplGroupOrderService(session=session)
+
+

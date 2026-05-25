@@ -15,7 +15,7 @@ async def section_order_service(container):
 
 
 @pytest.mark.asyncio
-async def test_section_order(insert_couple_sections, section_order_service, uow, logger):
+async def test_section_order(insert_couple_sections, section_order_service, session, logger):
     sections = insert_couple_sections
 
     order = [section.order_idx.value for section in sections]
@@ -28,11 +28,10 @@ async def test_section_order(insert_couple_sections, section_order_service, uow,
 
     logger.info(new_orders)
 
-    logger.info(uow._session)
     await section_order_service.bulk_update_order(orders=new_orders)
-    await uow._session.commit()
+    await session.commit()
 
-    rows = await uow._session.execute(select(section_table))
+    rows = await session.execute(select(section_table))
     selected = rows.mappings().all()
 
     logger.info(selected)

@@ -4,11 +4,12 @@ from fastapi import APIRouter
 
 from src.application.dto.group import GroupDTO
 from src.application.dto.item import ItemDTO
-from src.application.dto.section import SectionDTO, ChangeSectionsOrderDTO
+from src.application.dto.section import ChangeSectionsOrderDTO, SectionDTO
 from src.application.use_cases.change_section_order import ChangeSectionOrderUseCase
 from src.application.use_cases.create_group import CreateGroupUseCase
 from src.application.use_cases.create_item import CreateItemUseCase
 from src.application.use_cases.create_section import CreateSectionUseCase
+
 
 router = APIRouter(prefix="/roadmap")
 

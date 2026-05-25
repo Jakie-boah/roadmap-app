@@ -50,3 +50,23 @@ async def insert_couple_sections(section, uow) -> list[Section]:
 
     await uow.commit()
     return done
+
+
+@pytest_asyncio.fixture
+async def insert_couple_groups(section, group, uow) -> list[Group]:
+    done = []
+
+    await uow.section.save(section)
+
+    for order in range(1, 6):
+        group = deepcopy(group)
+
+        group._id = Id(uuid.uuid4())
+        group._order_idx = OrderIdx(order)
+
+        await uow.group.save(group)
+
+        done.append(group)
+
+    await uow.commit()
+    return done

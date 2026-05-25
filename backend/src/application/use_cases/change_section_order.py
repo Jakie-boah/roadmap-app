@@ -1,10 +1,10 @@
 import structlog
 
+from src.application.dto.section import ChangeSectionsOrderDTO
 from src.application.interfaces.postgres.services import SectionOrderService
 from src.application.interfaces.postgres.uow import UnitOfWork
-from src.domain.values import Id, OrderIdx
-from src.application.dto.section import ChangeSectionsOrderDTO
 from src.domain.mapper import map_section_order_payload
+from src.domain.values import Id, OrderIdx
 
 
 class ChangeSectionOrderUseCase:

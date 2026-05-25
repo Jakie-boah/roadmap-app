@@ -1,5 +1,5 @@
 from dataclasses import asdict
-
+from src.domain.values import Id, OrderIdx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -77,10 +77,10 @@ def test_item_creation(logger, client, section_dto):
 
 
 def test_change_section_order(logger, client, mocker):
-    mock_use_case = mocker.patch(
+    mock_postgres_service = mocker.patch(
         "src.infrastructure.postgres.services.section_order.ImplSectionOrderService.bulk_update_order")
 
-    mock_use_case.return_value = None
+    mock_postgres_service.return_value = None
 
     random_range = list(range(1, 10))
     random.shuffle(random_range)
@@ -93,6 +93,14 @@ def test_change_section_order(logger, client, mocker):
             ]
     }
     logger.info(payload_data)
+
     response = client.patch("/roadmap/section/order", json=payload_data)
+
+    mock_postgres_service.assert_awaited_once_with(
+        orders=[(Id(uuid.UUID(payload["section_id"])), OrderIdx(payload["order_idx"])) for payload in payload_data["new_order"]],
+
+    )
+
     logger.info(response.json())
+
     assert response.status_code == 200
