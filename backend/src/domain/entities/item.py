@@ -46,7 +46,7 @@ class Item:
 
     def __repr__(self) -> str:
         return (
-            f"Group("
+            f"Item("
             f"id={self._id.value}, "
             f"text={self._text.value}, "
             f"group_id={self.group_id.value}, "

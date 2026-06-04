@@ -9,7 +9,7 @@ class Section:
         self._order_idx = order_idx
 
     @property
-    def id(self) -> Id | None:
+    def id(self) -> Id:
         return self._id
 
     @property

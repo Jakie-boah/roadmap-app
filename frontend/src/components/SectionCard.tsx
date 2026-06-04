@@ -16,8 +16,8 @@ interface Props {
 export function SectionCard({section, sectionIndex, onToggle, onAddGroup, onAddItem}: Props) {
     const [collapsed, setCollapsed] = useState(false)
 
-    const checkedCount = section.group.flatMap(g => g.items).filter(i => i.is_checked).length
-    const totalCount = section.group.flatMap(g => g.items).length
+    const checkedCount = section.groups.flatMap(g => g.items).filter(i => i.is_checked).length
+    const totalCount = section.groups.flatMap(g => g.items).length
 
     return (
         <div className={`section s${sectionIndex} ${collapsed ? "collapsed" : ""}`}>
@@ -32,7 +32,7 @@ export function SectionCard({section, sectionIndex, onToggle, onAddGroup, onAddI
             </div>
 
             <div className="section-body">
-                {section.group.map(group => (
+                {section.groups.map(group => (
                     <div key={group.id}>
                         <div className="subsection-title">{group.title}</div>
 
@@ -54,7 +54,7 @@ export function SectionCard({section, sectionIndex, onToggle, onAddGroup, onAddI
                 {/* кнопка добавления группы — всегда видна */}
                 <AddGroupForm
                     sectionId={section.id}
-                    orderIdx={section.group.length + 1}
+                    orderIdx={section.groups.length + 1}
                     onAdd={(title) => onAddGroup(section.id, title)}
                 />
             </div>

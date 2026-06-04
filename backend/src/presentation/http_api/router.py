@@ -5,6 +5,7 @@ from fastapi import APIRouter
 from src.application.dto.group import GroupDTO
 from src.application.dto.item import ItemDTO
 from src.application.dto.section import ChangeSectionsOrderDTO, SectionDTO
+from src.application.interfaces.reader.roadmap import RoadMapReader, RoadMapSection
 from src.application.use_cases.change_section_order import ChangeSectionOrderUseCase
 from src.application.use_cases.create_group import CreateGroupUseCase
 from src.application.use_cases.create_item import CreateItemUseCase
@@ -12,6 +13,12 @@ from src.application.use_cases.create_section import CreateSectionUseCase
 
 
 router = APIRouter(prefix="/roadmap")
+
+
+@router.get("/")
+@inject
+async def get_roadmap(reader: FromDishka[RoadMapReader]) -> list[RoadMapSection]:
+    return await reader.get()
 
 
 @router.post("/section")

@@ -1,4 +1,4 @@
-import type {Section, Group, Item} from '../types/roadmap'
+import type {Section, Group, Item, RoadmapData} from '../types/roadmap'
 
 const BASE_URL = '/api'
 
@@ -17,6 +17,9 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
+    getRoadmap: () =>
+        request<RoadmapData>('/roadmap/'),
+
     createSection: (data: { icon: string; title: string; order_idx: number }) =>
         request<Section>('/roadmap/section', {
             method: 'POST',

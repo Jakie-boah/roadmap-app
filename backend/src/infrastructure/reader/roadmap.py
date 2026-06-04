@@ -14,13 +14,16 @@ class ImplRoadMapReader(RoadMapReader):
         subq = select(
             func.coalesce(
                 func.json_agg(
-                    func.json_build_object(
-                        "id", item_table.c.id,
-                        "text", item_table.c.text,
-                        "badge", item_table.c.badge,
-                        "order_idx", item_table.c.order_idx,
-                        "is_checked", item_table.c.is_checked,
-                        "group_id", item_table.c.group_id,
+                    aggregate_order_by(
+                        func.json_build_object(
+                            "id", item_table.c.id,
+                            "text", item_table.c.text,
+                            "badge", item_table.c.badge,
+                            "order_idx", item_table.c.order_idx,
+                            "is_checked", item_table.c.is_checked,
+                            "group_id", item_table.c.group_id,
+                        ),
+                        item_table.c.order_idx
                     )
                 ).filter(item_table.c.id.isnot(None)),
                 func.json_array()

@@ -1,16 +1,22 @@
-import {useState} from 'react'
+import {useState, useEffect} from 'react'
 import type {RoadmapData, Badge} from '../types/roadmap'
-import {MOCK_DATA} from '../mocks/roadmap'
 import {api} from '../api/client'
 
 export function useRoadmap() {
-    const [sections, setSections] = useState<RoadmapData>(MOCK_DATA)
+    const [sections, setSections] = useState<RoadmapData>([])
+    const [loading, setLoading] = useState(true)
+
+    useEffect(() => {
+        api.getRoadmap()
+            .then(setSections)
+            .finally(() => setLoading(false))
+    }, [])
 
     const toggleItem = (itemId: string) => {
         setSections(prev =>
             prev.map(section => ({
                 ...section,
-                group: section.group.map(group => ({
+                groups: section.groups.map(group => ({
                     ...group,
                     items: group.items.map(item =>
                         item.id === itemId
@@ -32,24 +38,23 @@ export function useRoadmap() {
                 icon,
                 title,
                 order_idx: orderIdx,
-                group: [],
+                groups: [],
             }
         ])
     }
 
     const totalItems = sections
-        .flatMap(s => s.group)
+        .flatMap(s => s.groups)
         .flatMap(g => g.items).length
     const checkedItems = sections
-        .flatMap(s => s.group)
+        .flatMap(s => s.groups)
         .flatMap(g => g.items)
         .filter(i => i.is_checked).length
-
 
     const addGroup = async (sectionId: string, title: string) => {
         const orderIdx = (sections
             .find(s => s.id === sectionId)
-            ?.group.length ?? 0) + 1
+            ?.groups.length ?? 0) + 1
 
         const response = await api.createGroup({
             title,
@@ -61,7 +66,7 @@ export function useRoadmap() {
             section.id === sectionId
                 ? {
                     ...section,
-                    group: [...section.group, {
+                    groups: [...section.groups, {
                         id: response.id,
                         title,
                         section_id: sectionId,
@@ -72,11 +77,12 @@ export function useRoadmap() {
                 : section
         ))
     }
+
     const addItem = async (groupId: string, text: string, badge: Badge) => {
         const sectionWithGroup = sections.find(s =>
-            s.group.some(g => g.id === groupId)
+            s.groups.some(g => g.id === groupId)
         )
-        const group = sectionWithGroup?.group.find(g => g.id === groupId)
+        const group = sectionWithGroup?.groups.find(g => g.id === groupId)
         const orderIdx = (group?.items.length ?? 0) + 1
 
         const response = await api.createItem({
@@ -89,7 +95,7 @@ export function useRoadmap() {
 
         setSections(prev => prev.map(section => ({
             ...section,
-            group: section.group.map(g =>
+            groups: section.groups.map(g =>
                 g.id === groupId
                     ? {
                         ...g,
@@ -97,7 +103,7 @@ export function useRoadmap() {
                             id: response.id,
                             text,
                             badge,
-                            group: g.title,
+                            group_id: groupId,
                             order_idx: orderIdx,
                             is_checked: false,
                         }]
@@ -107,5 +113,5 @@ export function useRoadmap() {
         })))
     }
 
-    return {sections, toggleItem, totalItems, checkedItems, addSection, addGroup, addItem}
+    return {sections, loading, toggleItem, totalItems, checkedItems, addSection, addGroup, addItem}
 }

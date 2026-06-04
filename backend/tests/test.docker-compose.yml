@@ -39,6 +39,27 @@ services:
       test-postgres:
         condition: service_healthy
 
+  ws:
+    container_name: ws
+    build:
+      context: ../.
+
+    volumes:
+      - ../.:/app
+
+    env_file:
+      - .env.test
+
+    command: >
+      sh -c "uvicorn src.presentation.ws.main:app --host 0.0.0.0 --port 8002 --reload"
+
+    ports:
+      - "8002:8002"
+
+    depends_on:
+      test-postgres:
+        condition: service_healthy
+
 
   test-postgres:
     image: postgres:16-alpine

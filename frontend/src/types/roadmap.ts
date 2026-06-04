@@ -5,7 +5,7 @@ export interface Item {
     id: string;
     text: string;
     badge: Badge;
-    group: string;
+    group_id: string;
     order_idx: number;
     is_checked: boolean;
 }
@@ -16,8 +16,7 @@ export interface Group {
     title: string;
     section_id: string;
     order_idx: number;
-    items: Item[]
-
+    items: Item[];
 }
 
 
@@ -26,7 +25,7 @@ export interface Section {
     icon: string;
     title: string;
     order_idx: number;
-    group: Group[];
+    groups: Group[];
 }
 
 
